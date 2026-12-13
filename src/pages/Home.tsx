@@ -1,7 +1,8 @@
 import { ShieldCheck, Wrench, Clock, Bell, CreditCard, Smartphone, Download, ArrowRight, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { useNav } from '@/lib/nav-context';
-import { PLAY_STORE_URL } from '@/lib/constants';
+import { PLAY_STORE_URL, DEMO_VIDEO_URL } from '@/lib/constants';
+import { useState } from 'react';
 
 const HERO_IMG = '/image.png';
 
@@ -71,6 +72,8 @@ export function Home() {
         </div>
       </section>
 
+      <VideoDemo />
+
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -95,6 +98,56 @@ export function Home() {
       <HowItWorksPreview />
       <AppCTA />
     </div>
+  );
+}
+
+function VideoDemo() {
+  const [videoError, setVideoError] = useState(false);
+
+  const handleVideoError = () => {
+    console.error('Video failed to load');
+    setVideoError(true);
+  };
+
+  return (
+    <section id="video-demo" className="bg-white py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="mb-3 inline-block rounded-full bg-brand-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-600">
+            Product Demo
+          </span>
+          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-navy sm:text-4xl text-balance">
+            See DeskPro in Action
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-navy/60 text-balance">
+            Discover how easy it is to book, manage and track your appliance services with DeskPro.
+          </p>
+        </div>
+
+        <div className="mx-auto mt-12 max-w-[1000px]">
+          <div className="relative overflow-hidden rounded-2xl shadow-soft transition-all duration-300 hover:shadow-card">
+            {videoError ? (
+              <div className="aspect-video flex items-center justify-center bg-bg-soft">
+                <div className="text-center p-6">
+                  <p className="text-navy/60">Video unavailable at the moment.</p>
+                  <p className="text-sm text-navy/40 mt-2">Please check back later.</p>
+                </div>
+              </div>
+            ) : (
+              <video
+                className="aspect-video w-full rounded-2xl"
+                controls
+                playsInline
+                onError={handleVideoError}
+              >
+                <source src={DEMO_VIDEO_URL} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

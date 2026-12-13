@@ -27,7 +27,15 @@ export function Navbar() {
   }, []);
 
   const handleNav = (id: PageId) => {
-    navigate(id);
+    if (id === 'how-it-works' && page === 'home') {
+      // Scroll to video section on home page
+      const videoSection = document.getElementById('video-demo');
+      if (videoSection) {
+        videoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      navigate(id);
+    }
     setMenuOpen(false);
   };
   const getNavIcon = (label: string) => {
