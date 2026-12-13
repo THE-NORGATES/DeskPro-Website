@@ -23,7 +23,7 @@ export const NAV_ITEMS: { id: PageId; label: string }[] = [
 export const COMPANY = {
   name: 'DeskPro',
   tagline: 'Smart Service & Product Management',
-  parent: 'MaytasTechSolutions',
-  email: 'deskpro.admin@gmail.con',
+  parent: 'THE NORGATES',
+  email: 'support@deskpro.co.in',
   phone: '+91 9494348719',
 };

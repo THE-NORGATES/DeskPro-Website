@@ -102,7 +102,7 @@ export function About() {
               <div className="overflow-hidden rounded-2xl">
                 <img
                   src="/prawin.png"
-                  alt="Prawin Kota, Founder of Maytas Tech Solutions"
+                  alt="Prawin Kota, Founder of THE NORGATES"
                   className="h-[320px] w-full object-cover object-center sm:h-[400px]"
                 />
               </div>
@@ -119,7 +119,7 @@ export function About() {
               {/* Founder Designation */}
               <div className="mt-3 text-center">
                 <span className="inline-block rounded-full bg-brand-50 px-5 py-2 text-sm font-bold text-navy">
-                  Founder, Maytas Tech Solutions
+                  Founder, THE NORGATES
                 </span>
               </div>
 
@@ -140,7 +140,7 @@ export function About() {
                 <p className="mt-4 text-base leading-7 text-navy/70">
                   Prawin Kota is the Founder of{' '}
                   <span className="font-bold text-brand-600">
-                    Maytas Tech Solutions
+                    THE NORGATES
                   </span>{' '}
                   and the driving force behind{' '}
                   <span className="font-bold text-brand-600">DeskPro</span>.
